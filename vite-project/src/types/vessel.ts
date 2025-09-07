@@ -16,6 +16,8 @@ export type VesselState = {
 };
 
 // Action 타입 정의
+// type: state에 사용자가 할 일
+// payload: state 업데이트를 위해 필요한 데이터
 export type VesselAction =
   | { type: "UPDATE_VESSEL_NAME"; payload: string }
   | { type: "UPDATE_VESSEL_STATUS"; payload: VesselStatus }
