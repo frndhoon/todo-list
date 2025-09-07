@@ -15,6 +15,10 @@ export const vesselReducer = (
   state: VesselState,
   action: VesselAction
 ): VesselState => {
+
+  // 일반적으로 switch문을 사용하는 것이 가독성 측면에서 좋다고 생각함
+  // action.type이라는 단일 조건이 기준이기 때문에 가독성 측면에서 좋다고 생각함
+
   switch (action.type) {
     case "UPDATE_VESSEL_NAME":
       return {
