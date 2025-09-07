@@ -5,12 +5,12 @@ import type { Port, VesselStatus } from "../../types/vessel";
 // useReducer 버전 컴포넌트
 export const VesselDashboardReducer = () => {
   const [state, dispatch] = useReducer(vesselReducer, initialVesselState);
-  const [newPort, setNewPort] = useState<string>("");
+  const [newPort, setNewPort] = useState<Port | undefined>(undefined);
 
   const handleAddPort = () => {
-    if (newPort && !state.ports.includes(newPort as Port)) {
-      dispatch({ type: "ADD_PORT", payload: newPort as Port });
-      setNewPort("");
+    if (newPort && !state.ports.includes(newPort)) {
+      dispatch({ type: "ADD_PORT", payload: newPort });
+      setNewPort(undefined);
     }
   };
 
@@ -77,11 +77,11 @@ export const VesselDashboardReducer = () => {
         <label className="block text-sm font-medium mb-2">기항지</label>
         <div className="flex gap-2 mb-3">
           <select
-            value={newPort}
-            onChange={(e) => setNewPort(e.target.value)}
+            value={newPort ?? ""}
+            onChange={(e) => setNewPort(e.target.value === "" ? undefined : e.target.value as Port)}
             className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent"
           >
-            <option value="">항구 선택</option>
+            <option value="" disabled>항구 선택</option>
             <option value="북항">북항</option>
             <option value="남항">남항</option>
             <option value="감천항">감천항</option>
@@ -117,7 +117,10 @@ export const VesselDashboardReducer = () => {
 
       {/* 리셋 버튼 */}
       <button
-        onClick={() => dispatch({ type: "RESET_PORT" })}
+        onClick={() => {
+          dispatch({ type: "RESET_PORT" });
+          setNewPort(undefined);
+        }}
         className="w-full px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
       >
         초기화

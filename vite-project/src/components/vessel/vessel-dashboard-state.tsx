@@ -3,18 +3,25 @@ import { type Vessel, type Port, type VesselStatus } from "../../types/vessel";
 
 // useState 버전 컴포넌트
 export const VesselDashboardState = () => {
+  // 객체 타입 state
   const [vessel, setVessel] = useState<Vessel>({
     name: "부산호",
     status: "대기중",
   });
-  const [cargoCount, setCargoCount] = useState<number>(0);
-  const [ports, setPorts] = useState<Port[]>(["북항"]);
-  const [newPort, setNewPort] = useState<string>("");
 
+  // 기본 타입 state
+  const [cargoCount, setCargoCount] = useState<number>(0);
+
+  // 배열 타입 state
+  const [ports, setPorts] = useState<Port[]>([]);
+	
+  const [newPort, setNewPort] = useState<Port | undefined>(undefined);
+  
+  // 핸들러 함수를 계속 추가해야함
   const handleAddPort = () => {
-    if (newPort && !ports.includes(newPort as Port)) {
-      setPorts([...ports, newPort as Port]);
-      setNewPort("");
+    if (newPort && !ports.includes(newPort)) {
+      setPorts([...ports, newPort]);
+      setNewPort(undefined);
     }
   };
 
@@ -26,6 +33,7 @@ export const VesselDashboardState = () => {
     setVessel({ name: "부산호", status: "대기중" });
     setCargoCount(0);
     setPorts(["북항"]);
+    setNewPort(undefined);
   };
 
   return (
@@ -79,11 +87,11 @@ export const VesselDashboardState = () => {
         <label className="block text-sm font-medium mb-2">기항지</label>
         <div className="flex gap-2 mb-3">
           <select
-            value={newPort}
-            onChange={(e) => setNewPort(e.target.value)}
+            value={newPort ?? ""}
+            onChange={(e) => setNewPort(e.target.value === "" ? undefined : e.target.value as Port)}
             className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <option value="">항구 선택</option>
+            <option value="" disabled>항구 선택</option>
             <option value="북항">북항</option>
             <option value="남항">남항</option>
             <option value="감천항">감천항</option>
