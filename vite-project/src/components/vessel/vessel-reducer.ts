@@ -7,7 +7,7 @@ export const initialVesselState: VesselState = {
     status: "대기중",
   },
   cargoCount: 0,
-  ports: ["북항"],
+  ports: [],
 };
 
 // Reducer 함수
