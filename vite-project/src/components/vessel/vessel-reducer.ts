@@ -41,5 +41,7 @@ export const vesselReducer = (
         ...state,
         ports: state.ports.filter((port) => port !== action.payload),
       };
+    case "RESET_PORT":
+      return initialVesselState;
   }
 };

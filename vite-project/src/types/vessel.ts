@@ -21,4 +21,5 @@ export type VesselAction =
   | { type: "UPDATE_VESSEL_STATUS"; payload: VesselStatus }
   | { type: "SET_CARGO_COUNT"; payload: number }
   | { type: "ADD_PORT"; payload: Port }
-  | { type: "REMOVE_PORT"; payload: Port };
+  | { type: "REMOVE_PORT"; payload: Port }
+  | { type: "RESET_PORT" };
