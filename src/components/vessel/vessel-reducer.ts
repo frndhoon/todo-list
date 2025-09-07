@@ -1,0 +1,45 @@
+import { type VesselState, type VesselAction } from "../../types/vessel";
+
+// 초기 상태
+export const initialVesselState: VesselState = {
+  vessel: {
+    name: "부산호",
+    status: "대기중",
+  },
+  cargoCount: 0,
+  ports: ["북항"],
+};
+
+// Reducer 함수
+export const vesselReducer = (
+  state: VesselState,
+  action: VesselAction
+): VesselState => {
+  switch (action.type) {
+    case "UPDATE_VESSEL_NAME":
+      return {
+        ...state,
+        vessel: { ...state.vessel, name: action.payload },
+      };
+    case "UPDATE_VESSEL_STATUS":
+      return {
+        ...state,
+        vessel: { ...state.vessel, status: action.payload },
+      };
+    case "SET_CARGO_COUNT":
+      return {
+        ...state,
+        cargoCount: action.payload,
+      };
+    case "ADD_PORT":
+      return {
+        ...state,
+        ports: [...state.ports, action.payload],
+      };
+    case "REMOVE_PORT":
+      return {
+        ...state,
+        ports: state.ports.filter((port) => port !== action.payload),
+      };
+  }
+};

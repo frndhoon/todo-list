@@ -1,0 +1,24 @@
+// 유니온 타입 정의
+export type VesselStatus = "대기중" | "운항중";
+export type Port = "북항" | "남항" | "감천항" | "신항" | "다대포항";
+
+// 객체 타입 정의
+export type Vessel = {
+  name: string;
+  status: VesselStatus;
+};
+
+// State 타입 정의
+export type VesselState = {
+  vessel: Vessel;
+  cargoCount: number;
+  ports: Port[];
+};
+
+// Action 타입 정의
+export type VesselAction =
+  | { type: "UPDATE_VESSEL_NAME"; payload: string }
+  | { type: "UPDATE_VESSEL_STATUS"; payload: VesselStatus }
+  | { type: "SET_CARGO_COUNT"; payload: number }
+  | { type: "ADD_PORT"; payload: Port }
+  | { type: "REMOVE_PORT"; payload: Port };
