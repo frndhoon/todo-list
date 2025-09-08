@@ -1,22 +1,24 @@
 import { useState } from "react";
 import { type Vessel, type Port, type VesselStatus } from "../../types/vessel";
+import {
+  DEFAULT_CARGO_COUNT,
+  DEFAULT_PORTS,
+  DEFAULT_VESSEL,
+} from "../../constants/vessel";
 
 // useState 버전 컴포넌트
 export const VesselDashboardState = () => {
   // 객체 타입 state
-  const [vessel, setVessel] = useState<Vessel>({
-    name: "부산호",
-    status: "대기중",
-  });
+  const [vessel, setVessel] = useState<Vessel>(DEFAULT_VESSEL);
 
   // 기본 타입 state
-  const [cargoCount, setCargoCount] = useState<number>(0);
+  const [cargoCount, setCargoCount] = useState<number>(DEFAULT_CARGO_COUNT);
 
   // 배열 타입 state
-  const [ports, setPorts] = useState<Port[]>([]);
-	
+  const [ports, setPorts] = useState<Port[]>(DEFAULT_PORTS);
+
   const [newPort, setNewPort] = useState<Port | undefined>(undefined);
-  
+
   // 핸들러 함수를 계속 추가해야함
   const handleAddPort = () => {
     if (newPort && !ports.includes(newPort)) {
@@ -58,7 +60,9 @@ export const VesselDashboardState = () => {
           <label className="block text-sm font-medium mb-2">상태</label>
           <select
             value={vessel.status}
-            onChange={(e) => setVessel({ ...vessel, status: e.target.value as VesselStatus })}
+            onChange={(e) =>
+              setVessel({ ...vessel, status: e.target.value as VesselStatus })
+            }
             className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
             <option value="대기중">대기중</option>
@@ -88,10 +92,16 @@ export const VesselDashboardState = () => {
         <div className="flex gap-2 mb-3">
           <select
             value={newPort ?? ""}
-            onChange={(e) => setNewPort(e.target.value === "" ? undefined : e.target.value as Port)}
+            onChange={(e) =>
+              setNewPort(
+                e.target.value === "" ? undefined : (e.target.value as Port)
+              )
+            }
             className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
           >
-            <option value="" disabled>항구 선택</option>
+            <option value="" disabled>
+              항구 선택
+            </option>
             <option value="북항">북항</option>
             <option value="남항">남항</option>
             <option value="감천항">감천항</option>

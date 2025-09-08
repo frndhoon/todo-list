@@ -1,13 +1,15 @@
 import { type VesselState, type VesselAction } from "../../types/vessel";
+import {
+  DEFAULT_PORTS,
+  DEFAULT_VESSEL,
+  DEFAULT_CARGO_COUNT,
+} from "../../constants/vessel";
 
 // 초기 상태
 export const initialVesselState: VesselState = {
-  vessel: {
-    name: "부산호",
-    status: "대기중",
-  },
-  cargoCount: 0,
-  ports: [],
+  vessel: DEFAULT_VESSEL,
+  cargoCount: DEFAULT_CARGO_COUNT,
+  ports: DEFAULT_PORTS,
 };
 
 // Reducer 함수
@@ -15,7 +17,6 @@ export const vesselReducer = (
   state: VesselState,
   action: VesselAction
 ): VesselState => {
-
   // 일반적으로 switch문을 사용하는 것이 가독성 측면에서 좋다고 생각함
   // action.type이라는 단일 조건이 기준이기 때문에 가독성 측면에서 좋다고 생각함
 
