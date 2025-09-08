@@ -4,4 +4,11 @@ type UseGetResponse<T> = {
   error: Error | null;
 };
 
-export { type UseGetResponse };
+type UseGetQueryResponse<T> = {
+  data: T | null;
+  loading: boolean;
+  error: Error | null;
+  refetch: () => void; // 수동 재호출 기능 추가
+};
+
+export { type UseGetResponse, type UseGetQueryResponse };
