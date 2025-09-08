@@ -11,7 +11,7 @@ type StatusDisplayProps = {
 // message: 성공/실패 시 출력할 메세지
 export const StatusDisplay = ({ status, message }: StatusDisplayProps) => {
   if (status === "loading") {
-    return <LoadingSpinner />;
+    return <div>Loading...</div>;
   }
 
   const isSuccess = status === "success";
