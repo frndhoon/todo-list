@@ -32,9 +32,9 @@ export const VesselDashboardState = () => {
   };
 
   const handleReset = () => {
-    setVessel({ name: "부산호", status: "대기중" });
-    setCargoCount(0);
-    setPorts(["북항"]);
+    setVessel(DEFAULT_VESSEL);
+    setCargoCount(DEFAULT_CARGO_COUNT);
+    setPorts(DEFAULT_PORTS);
     setNewPort(undefined);
   };
 
