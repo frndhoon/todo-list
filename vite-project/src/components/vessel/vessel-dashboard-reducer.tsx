@@ -78,10 +78,16 @@ export const VesselDashboardReducer = () => {
         <div className="flex gap-2 mb-3">
           <select
             value={newPort ?? ""}
-            onChange={(e) => setNewPort(e.target.value === "" ? undefined : e.target.value as Port)}
+            onChange={(e) =>
+              setNewPort(
+                e.target.value === "" ? undefined : (e.target.value as Port)
+              )
+            }
             className="flex-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-transparent"
           >
-            <option value="" disabled>항구 선택</option>
+            <option value="" disabled>
+              항구 선택
+            </option>
             <option value="북항">북항</option>
             <option value="남항">남항</option>
             <option value="감천항">감천항</option>
