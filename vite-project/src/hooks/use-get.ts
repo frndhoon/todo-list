@@ -1,14 +1,10 @@
 import { useState, useEffect, useCallback } from "react";
 
+import { type UseGetResponse } from "../types/api";
+
 type UseGetProps = {
   url: string;
   headers?: { [key: string]: string }; // Record<string, string>과 동일
-};
-
-type UseGetResponse<T> = {
-  data: T | null;
-  loading: boolean;
-  error: Error | null;
 };
 
 export const useGet = <T>({ url, headers }: UseGetProps): UseGetResponse<T> => {
